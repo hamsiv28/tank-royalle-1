@@ -12,6 +12,15 @@
     #canvas-container { position: relative; width: 100vw; height: 100vh; }
     canvas { display: block; background: #18120c; }
 
+    /* Sol Alt Sürüm Etiketi */
+    .version-badge {
+      position: absolute; bottom: 10px; left: 12px;
+      font-size: 0.75rem; font-weight: 800; color: rgba(220, 178, 130, 0.6);
+      letter-spacing: 1.5px; pointer-events: none; z-index: 30;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+      font-family: 'Courier New', Courier, monospace;
+    }
+
     /* HUD */
     .hud {
       position: absolute; top: 12px; left: 12px; right: 12px;
@@ -180,6 +189,8 @@
 <body>
 
 <div id="canvas-container">
+  <div class="version-badge">1.0v Beta</div>
+
   <div class="hud" id="hud" style="display: none;">
     <div class="hud-card p1">
       <div class="card-title" id="p1-name">OYUNCU 1</div>
@@ -1208,7 +1219,6 @@ function showOnlinePanel() {
   if (!peer || peer.destroyed) {
     const customId = Math.floor(100000 + Math.random() * 900000).toString();
     
-    // FARKLI AĞLARDAN (MOBİL VERİ / FARKLI Wİ-Fİ) BAĞLANABİLMEK İÇİN STUN/TURN RELAY AYARLARI
     peer = new Peer(customId, {
       config: {
         iceServers: [
